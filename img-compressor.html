@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!--suppress HtmlUnknownTarget -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,11 +9,7 @@
     <meta name="author" content="ImageCompressorPro">
     <meta name="robots" content="index, follow">
     <title>Smart Image Compressor | Reduce JPG, PNG, WebP Size</title>
-    
-    <!-- Google AdSense Base Script -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9770610643444805"
-        crossorigin="anonymous"></script>
-    
+
     <style>
         :root {
             --primary-color: #4285f4;
@@ -24,26 +21,27 @@
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             --border-radius: 8px;
         }
-        
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
             line-height: 1.6;
             color: var(--dark-gray);
             background-color: #f9f9f9;
+            padding-bottom: 70px;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
-        
+
         header {
             background-color: white;
             box-shadow: var(--shadow);
@@ -52,37 +50,24 @@
             top: 0;
             z-index: 100;
         }
-        
+
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             font-size: 24px;
             font-weight: 700;
             color: var(--primary-color);
             text-decoration: none;
         }
-        
-        .ad-top, .ad-bottom {
-            background-color: var(--light-gray);
-            padding: 20px;
-            text-align: center;
-            margin: 20px 0;
-            border-radius: var(--border-radius);
-            border: 1px dashed #ccc;
-            min-height: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
+
         main {
             padding: 40px 0;
         }
-        
+
         .compressor-container {
             background-color: white;
             border-radius: var(--border-radius);
@@ -90,65 +75,68 @@
             padding: 30px;
             margin-bottom: 40px;
         }
-        
+
         h1 {
             color: var(--primary-color);
             margin-bottom: 20px;
             font-size: 2.2rem;
             text-align: center;
         }
-        
+
         .subtitle {
             color: var(--medium-gray);
             text-align: center;
             margin-bottom: 30px;
             font-size: 1.1rem;
         }
-        
+
         .upload-area {
             border: 2px dashed var(--primary-color);
             border-radius: var(--border-radius);
-            padding: 40px 20px;
+            padding: 20px;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             background-color: rgba(66, 133, 244, 0.05);
         }
-        
+
+        .btn-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        .btn-half { flex: 1; }
+
         .upload-area:hover {
             background-color: rgba(66, 133, 244, 0.1);
         }
-        
+
         .upload-icon {
             font-size: 48px;
             color: var(--primary-color);
             margin-bottom: 15px;
         }
-        
+
         .file-input {
             display: none;
         }
-        
+
         .controls {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
             margin-bottom: 30px;
         }
-        
+
         .control-group {
             flex: 1;
             min-width: 200px;
         }
-        
+
         label {
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
             color: var(--dark-gray);
         }
-        
+
         select, input[type="range"] {
             width: 100%;
             padding: 10px;
@@ -156,7 +144,7 @@
             border-radius: var(--border-radius);
             background-color: white;
         }
-        
+
         input[type="range"] {
             -webkit-appearance: none;
             height: 8px;
@@ -164,7 +152,7 @@
             border-radius: 5px;
             padding: 0;
         }
-        
+
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
@@ -174,33 +162,33 @@
             background: var(--primary-color);
             cursor: pointer;
         }
-        
+
         .range-value {
             display: inline-block;
             margin-left: 10px;
             font-weight: bold;
             color: var(--primary-color);
         }
-        
+
         .size-presets {
             margin: 20px 0;
             padding: 15px;
             background: var(--light-gray);
             border-radius: var(--border-radius);
         }
-        
+
         .preset-label {
             font-weight: 600;
             margin-bottom: 10px;
             color: var(--dark-gray);
         }
-        
+
         .preset-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
         }
-        
+
         .preset-btn {
             background-color: white;
             border: 1px solid #ddd;
@@ -211,26 +199,26 @@
             font-weight: 500;
             transition: all 0.3s ease;
         }
-        
+
         .preset-btn:hover {
             background-color: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
         }
-        
+
         .preset-btn.active {
             background-color: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
         }
-        
+
         .size-target-info {
             font-size: 12px;
             color: var(--medium-gray);
             margin-top: 8px;
             font-style: italic;
         }
-        
+
         .button {
             background-color: var(--primary-color);
             color: white;
@@ -243,48 +231,48 @@
             transition: background-color 0.3s;
             display: inline-block;
         }
-        
+
         .button:hover {
             background-color: #3367d6;
         }
-        
+
         .button-secondary {
             background-color: var(--medium-gray);
         }
-        
+
         .button-secondary:hover {
             background-color: #616161;
         }
-        
+
         .button:disabled {
             background-color: #ccc;
             cursor: not-allowed;
         }
-        
+
         .results {
             display: none;
             margin-top: 30px;
             animation: fadeIn 0.5s ease;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        
+
         .comparison {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
             margin-bottom: 30px;
         }
-        
+
         .image-box {
             flex: 1;
             min-width: 300px;
             text-align: center;
         }
-        
+
         .image-box img {
             max-width: 100%;
             max-height: 300px;
@@ -292,12 +280,12 @@
             box-shadow: var(--shadow);
             object-fit: contain;
         }
-        
+
         .image-info {
             margin-top: 10px;
             font-size: 14px;
         }
-        
+
         .savings {
             text-align: center;
             font-size: 18px;
@@ -308,7 +296,7 @@
             color: var(--secondary-color);
             font-weight: 600;
         }
-        
+
         .target-status {
             text-align: center;
             margin: 10px 0;
@@ -317,19 +305,19 @@
             font-size: 14px;
             font-weight: 500;
         }
-        
+
         .target-achieved {
             background-color: rgba(52, 168, 83, 0.2);
             color: #2e7d32;
             border-left: 4px solid #2e7d32;
         }
-        
+
         .target-not-achieved {
             background-color: rgba(234, 67, 53, 0.1);
             color: #c62828;
             border-left: 4px solid #c62828;
         }
-        
+
         .guarantee-badge {
             background-color: rgba(66, 133, 244, 0.1);
             color: var(--primary-color);
@@ -339,19 +327,24 @@
             display: inline-block;
             margin-bottom: 15px;
         }
-        
-        .download-btn {
+
+        .download-btn, .save-btn {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .action-buttons {
             text-align: center;
             margin-top: 20px;
         }
-        
+
         footer {
             background-color: var(--dark-gray);
             color: white;
             padding: 30px 0;
             text-align: center;
         }
-        
+
         .footer-links {
             display: flex;
             justify-content: center;
@@ -359,22 +352,22 @@
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
-        
+
         .footer-links a {
             color: white;
             text-decoration: none;
         }
-        
+
         .footer-links a:hover {
             text-decoration: underline;
         }
-        
+
         .loading {
             display: none;
             text-align: center;
             margin: 20px 0;
         }
-        
+
         .spinner {
             border: 4px solid rgba(0, 0, 0, 0.1);
             border-radius: 50%;
@@ -384,35 +377,58 @@
             animation: spin 1s linear infinite;
             margin: 0 auto 10px;
         }
-        
+
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
+
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 9999;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
         @media (max-width: 768px) {
             .controls {
                 flex-direction: column;
             }
-            
+
             .comparison {
                 flex-direction: column;
             }
-            
+
             h1 {
                 font-size: 1.8rem;
             }
-            
+
             .subtitle {
                 font-size: 1rem;
             }
-            
+
             .compressor-container {
                 padding: 20px;
             }
-            
+
             .preset-buttons {
                 justify-content: center;
+            }
+
+            .action-buttons .button {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
             }
         }
     </style>
@@ -429,33 +445,25 @@
 </header>
 
 <div class="container">
-    <!-- Top AdSense Unit -->
-    <div class="ad-top">
-        <ins class="adsbygoogle"
-            style="display:block"
-            data-ad-client="ca-pub-9770610643444805"
-            data-ad-slot="4587389292"
-            data-ad-format="auto"
-            data-full-width-responsive="true"></ins>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
-    
     <main>
         <div class="compressor-container">
             <h1>Smart Image Compressor</h1>
             <p class="subtitle">Guaranteed smaller file size | Match any target size</p>
-            
+
             <div class="guarantee-badge">✓ Guarantee: Output file will be smaller than original</div>
-            
+
             <div id="uploadArea" class="upload-area">
                 <div class="upload-icon">📁</div>
                 <h3>Drag & Drop Your Image Here</h3>
                 <p>or click to browse files</p>
                 <input type="file" id="fileInput" class="file-input" accept="image/jpeg, image/png, image/webp, image/jpg">
             </div>
-            
+
+            <div class="btn-row">
+                <button id="takePhotoBtn" class="button btn-half">📸 Take Photo</button>
+                <button id="galleryBtn" class="button btn-half">🖼️ Gallery</button>
+            </div>
+
             <!-- Size Preset Options -->
             <div class="size-presets">
                 <div class="preset-label">🎯 Target File Size:</div>
@@ -468,7 +476,7 @@
                 </div>
                 <div class="size-target-info">💡 Select a target size - The tool will automatically adjust to meet your target while keeping quality as high as possible</div>
             </div>
-            
+
             <div class="controls">
                 <div class="control-group">
                     <label for="format">Output Format</label>
@@ -479,12 +487,12 @@
                         <option value="webp">WebP</option>
                     </select>
                 </div>
-                
+
                 <div class="control-group" id="manualQualityControl">
                     <label for="quality">Quality: <span id="qualityValue" class="range-value">80%</span></label>
                     <input type="range" id="quality" min="1" max="100" value="80">
                 </div>
-                
+
                 <div class="control-group">
                     <label for="resize">Resize (Max Width)</label>
                     <select id="resize">
@@ -496,16 +504,16 @@
                     </select>
                 </div>
             </div>
-            
+
             <div style="text-align: center;">
                 <button id="compressBtn" class="button" disabled>Compress Image</button>
             </div>
-            
+
             <div class="loading" id="loadingIndicator">
                 <div class="spinner"></div>
                 <p>Compressing your image...</p>
             </div>
-            
+
             <div class="results" id="resultsSection">
                 <div class="comparison">
                     <div class="image-box">
@@ -516,7 +524,7 @@
                             <p id="originalDimensions">Dimensions: 0 × 0</p>
                         </div>
                     </div>
-                    
+
                     <div class="image-box">
                         <h3>Compressed Image</h3>
                         <img id="compressedImage" src="" alt="Compressed image">
@@ -526,19 +534,24 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="savings" id="savingsInfo">
                     ✨ You saved <span id="savingsPercentage">0%</span> (<span id="savingsKb">0 KB</span>) ✨
                 </div>
-                
+
                 <div id="targetStatus" class="target-status" style="display: none;"></div>
-                
-                <div class="download-btn">
-                    <button id="downloadBtn" class="button">⬇️ Download Compressed Image</button>
+
+                <div class="action-buttons">
+                    <div class="download-btn">
+                        <button id="downloadBtn" class="button">⬇️ Download</button>
+                    </div>
+                    <div class="save-btn">
+                        <button id="saveToGalleryBtn" class="button" style="background-color: #34a853;">💾 Save to Gallery</button>
+                    </div>
                 </div>
             </div>
         </div>
-        
+
         <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-top: 30px;">
             <h2 style="color: var(--primary-color); margin-bottom: 15px;">How It Works</h2>
             <ul style="margin-left: 20px;">
@@ -549,20 +562,10 @@
             </ul>
         </div>
     </main>
-    
-    <!-- Bottom AdSense Unit -->
-    <div class="ad-bottom">
-        <ins class="adsbygoogle"
-            style="display:block"
-            data-ad-client="ca-pub-9770610643444805"
-            data-ad-slot="4587389292"
-            data-ad-format="auto"
-            data-full-width-responsive="true"></ins>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
 </div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
 
 <footer>
     <div class="container">
@@ -578,7 +581,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('currentYear').textContent = new Date().getFullYear();
-        
+
         // DOM elements
         const fileInput = document.getElementById('fileInput');
         const uploadArea = document.getElementById('uploadArea');
@@ -589,7 +592,8 @@
         const loadingIndicator = document.getElementById('loadingIndicator');
         const formatSelect = document.getElementById('format');
         const resizeSelect = document.getElementById('resize');
-        
+        const toast = document.getElementById('toast');
+
         // Variables
         let originalImageElement = null;
         let originalFileData = null;
@@ -598,24 +602,34 @@
         let currentFileType = '';
         let originalImageSrc = null;
         let activeTargetKB = 0;
-        
+
+        // Toast notification
+        function showToast(message, duration = 3000) {
+            toast.textContent = message;
+            toast.style.display = 'block';
+            clearTimeout(toast._hideTimeout);
+            toast._hideTimeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, duration);
+        }
+
         // Update quality value display
         qualitySlider.addEventListener('input', function() {
             qualityValue.textContent = this.value + '%';
         });
-        
+
         // Size preset functionality
         const presetBtns = document.querySelectorAll('.preset-btn');
         const manualQualityControl = document.getElementById('manualQualityControl');
-        
+
         presetBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 const targetKB = parseInt(this.getAttribute('data-target'));
                 activeTargetKB = targetKB;
-                
+
                 presetBtns.forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
-                
+
                 if (targetKB === 0) {
                     manualQualityControl.style.display = 'block';
                 } else {
@@ -623,19 +637,54 @@
                 }
             });
         });
-        
+
         // Handle file selection
-        uploadArea.addEventListener('click', () => fileInput.click());
-        
+        uploadArea.onclick = () => fileInput.click();
+
+        // Function to handle image selection
+        function onImageSelected(dataUrl, name, size) {
+            originalImageSrc = dataUrl;
+            currentFileName = name;
+            originalFileData = { size: size };
+
+            // Detect mime type from name if possible, or default to jpeg
+            const ext = name.split('.').pop().toLowerCase();
+            if (ext === 'png') currentFileType = 'image/png';
+            else if (ext === 'webp') currentFileType = 'image/webp';
+            else if (ext === 'jpg' || ext === 'jpeg') currentFileType = 'image/jpeg';
+            else currentFileType = 'image/jpeg';
+
+            originalImageElement = new Image();
+            originalImageElement.onload = function() {
+                compressBtn.disabled = false;
+                uploadArea.innerHTML = `
+                    <div style="font-size: 48px;">✅</div>
+                    <h3>${escapeHtml(name)}</h3>
+                    <p>📏 ${(size / 1024).toFixed(2)} KB</p>
+                    <p>🖼️ ${originalImageElement.width} × ${originalImageElement.height}</p>
+                    <small style="color: #4285f4;">Image loaded successfully</small>
+                `;
+            };
+            originalImageElement.onerror = function() {
+                showToast('Error loading image. Please try another file.');
+                compressBtn.disabled = true;
+            };
+            originalImageElement.src = dataUrl;
+            resultsSection.style.display = 'none';
+        }
+
+        // Expose for Android
+        window.onImageSelected = onImageSelected;
+
         uploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
             uploadArea.style.backgroundColor = 'rgba(66, 133, 244, 0.2)';
         });
-        
+
         uploadArea.addEventListener('dragleave', () => {
             uploadArea.style.backgroundColor = 'rgba(66, 133, 244, 0.05)';
         });
-        
+
         uploadArea.addEventListener('drop', (e) => {
             e.preventDefault();
             uploadArea.style.backgroundColor = 'rgba(66, 133, 244, 0.05)';
@@ -644,36 +693,16 @@
                 handleFileSelection();
             }
         });
-        
+
         function handleFileSelection() {
             if (fileInput.files && fileInput.files[0]) {
                 const file = fileInput.files[0];
-                originalFileData = file;
-                currentFileName = file.name;
-                currentFileType = file.type;
-                
-                if (!file.type.match('image.*')) {
-                    alert('Please select an image file');
-                    resetUploadAreaDisplay();
-                    compressBtn.disabled = true;
-                    return;
-                }
-                
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    originalImageSrc = e.target.result;
-                    originalImageElement = new Image();
-                    originalImageElement.onload = function() {
-                        compressBtn.disabled = false;
-                        uploadArea.innerHTML = `
-                            <div style="font-size: 48px;">✅</div>
-                            <h3>${escapeHtml(file.name)}</h3>
-                            <p>📏 ${(file.size / 1024).toFixed(2)} KB</p>
-                            <p>🖼️ ${originalImageElement.width} × ${originalImageElement.height}</p>
-                            <small style="color: #4285f4;">Click or drag to change</small>
-                        `;
-                    };
-                    originalImageElement.src = originalImageSrc;
+                    onImageSelected(e.target.result, file.name, file.size);
+                };
+                reader.onerror = function() {
+                    showToast('Error reading file. Please try again.');
                 };
                 reader.readAsDataURL(file);
             } else {
@@ -682,7 +711,7 @@
                 resetUploadAreaDisplay();
             }
         }
-        
+
         function resetUploadAreaDisplay() {
             uploadArea.innerHTML = `
                 <div class="upload-icon">📁</div>
@@ -690,7 +719,7 @@
                 <p>or click to browse files</p>
             `;
         }
-        
+
         function escapeHtml(str) {
             return str.replace(/[&<>]/g, function(m) {
                 if (m === '&') return '&amp;';
@@ -699,24 +728,34 @@
                 return m;
             });
         }
-        
-        // Smart compression with guarantee: output MUST be smaller than original AND meet target
+
+        // Enhanced smart compression with better target matching
         async function smartCompress(image, targetKB, format, maxWidth, originalSize) {
             return new Promise(async (resolve) => {
                 const targetBytes = targetKB * 1024;
                 let bestBlob = null;
                 let bestQuality = 0;
-                
-                // Quality levels to try (from highest to lowest)
-                const qualities = [0.95, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.2, 0.15, 0.1, 0.05];
-                
-                // Try each quality level
+
+                // Check if original is already smaller than target
+                if (originalSize <= targetBytes) {
+                    // Use high quality
+                    const highQualityBlob = await compressImage(image, 0.92, format, maxWidth);
+                    if (highQualityBlob && highQualityBlob.size < originalSize) {
+                        resolve(highQualityBlob);
+                        return;
+                    }
+                }
+
+                // Try quality levels from highest to lowest
+                const qualities = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1, 0.05];
+
+                // First try without resizing
                 for (const q of qualities) {
                     const testBlob = await compressImage(image, q, format, maxWidth);
                     if (testBlob) {
                         const isSmaller = testBlob.size < originalSize;
-                        const meetsTarget = targetKB === 0 || testBlob.size <= targetBytes;
-                        
+                        const meetsTarget = testBlob.size <= targetBytes;
+
                         if (isSmaller && meetsTarget) {
                             bestBlob = testBlob;
                             bestQuality = q;
@@ -727,51 +766,70 @@
                         }
                     }
                 }
-                
-                // If still no blob smaller than original, force resize and low quality
-                if (!bestBlob) {
-                    let scale = 0.7;
-                    for (let attempt = 0; attempt < 4; attempt++) {
-                        const resizedWidth = Math.max(100, Math.floor(image.width * scale));
-                        const testBlob = await compressImageWithResize(image, 0.2, format, resizedWidth);
-                        if (testBlob && testBlob.size < originalSize) {
-                            if (targetKB === 0 || testBlob.size <= targetBytes) {
-                                bestBlob = testBlob;
-                                break;
-                            }
+
+                // If still not meeting target, try resizing
+                if (!bestBlob || bestBlob.size > targetBytes) {
+                    let scale = 0.9;
+                    let attempts = 0;
+                    while (scale > 0.1 && attempts < 10) {
+                        const newWidth = Math.max(100, Math.floor(image.width * scale));
+                        const resizedBlob = await compressImageWithResize(image, 0.2, format, newWidth);
+                        if (resizedBlob && resizedBlob.size < originalSize && resizedBlob.size <= targetBytes) {
+                            bestBlob = resizedBlob;
+                            break;
                         }
-                        scale *= 0.7;
+                        scale -= 0.1;
+                        attempts++;
                     }
                 }
-                
+
+                // If still not meeting target, try with WebP format (better compression)
+                if ((!bestBlob || bestBlob.size > targetBytes) && format !== 'webp') {
+                    let scale = 0.8;
+                    let attempts = 0;
+                    while (scale > 0.1 && attempts < 8) {
+                        const newWidth = Math.max(100, Math.floor(image.width * scale));
+                        const resizedBlob = await compressImageWithResize(image, 0.15, 'webp', newWidth);
+                        if (resizedBlob && resizedBlob.size < originalSize && resizedBlob.size <= targetBytes) {
+                            bestBlob = resizedBlob;
+                            break;
+                        }
+                        scale -= 0.1;
+                        attempts++;
+                    }
+                }
+
                 // Ultimate fallback: very small image
                 if (!bestBlob) {
-                    const finalBlob = await compressImageWithResize(image, 0.05, format, 200);
-                    bestBlob = finalBlob;
+                    const fallbackBlob = await compressImageWithResize(image, 0.05, 'jpeg', 150);
+                    bestBlob = fallbackBlob;
                 }
-                
+
                 resolve(bestBlob);
             });
         }
-        
+
         function compressImage(image, quality, format, maxWidth) {
             return new Promise((resolve) => {
                 try {
                     const canvas = document.createElement('canvas');
                     const ctx = canvas.getContext('2d');
-                    
+
                     let width = image.width;
                     let height = image.height;
-                    
+
                     if (maxWidth > 0 && width > maxWidth) {
-                        height = (maxWidth / width) * height;
+                        const ratio = maxWidth / width;
                         width = maxWidth;
+                        height = Math.round(height * ratio);
                     }
-                    
+
                     canvas.width = width;
                     canvas.height = height;
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
                     ctx.drawImage(image, 0, 0, width, height);
-                    
+
                     let mimeType = 'image/jpeg';
                     if (format === 'png') mimeType = 'image/png';
                     else if (format === 'webp') mimeType = 'image/webp';
@@ -780,70 +838,80 @@
                         else if (currentFileType === 'image/webp') mimeType = 'image/webp';
                         else mimeType = 'image/jpeg';
                     }
-                    
+
                     canvas.toBlob(blob => resolve(blob), mimeType, quality);
                 } catch (err) {
+                    console.error('Compression error:', err);
                     resolve(null);
                 }
             });
         }
-        
+
         function compressImageWithResize(image, quality, format, targetWidth) {
             return new Promise((resolve) => {
                 try {
                     const canvas = document.createElement('canvas');
                     const ctx = canvas.getContext('2d');
-                    
-                    let width = targetWidth;
-                    let height = (image.height / image.width) * targetWidth;
-                    
+
+                    const width = Math.round(targetWidth);
+                    const height = Math.round((image.height / image.width) * targetWidth);
+
                     canvas.width = width;
                     canvas.height = height;
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
                     ctx.drawImage(image, 0, 0, width, height);
-                    
+
                     let mimeType = 'image/jpeg';
                     if (format === 'png') mimeType = 'image/png';
                     else if (format === 'webp') mimeType = 'image/webp';
-                    
+                    else if (format === 'auto') {
+                        if (currentFileType === 'image/png') mimeType = 'image/png';
+                        else if (currentFileType === 'image/webp') mimeType = 'image/webp';
+                        else mimeType = 'image/jpeg';
+                    }
+
                     canvas.toBlob(blob => resolve(blob), mimeType, quality);
                 } catch (err) {
+                    console.error('Resize error:', err);
                     resolve(null);
                 }
             });
         }
-        
+
         // Compress button click
         compressBtn.onclick = async () => {
             if (!originalImageElement) {
-                alert('Please upload an image first');
+                showToast('Please upload an image first');
                 return;
             }
-            
+
             loadingIndicator.style.display = 'block';
             resultsSection.style.display = 'none';
-            
+
             const format = formatSelect.value;
             const maxWidth = parseInt(resizeSelect.value);
             const targetKB = activeTargetKB;
             const originalSize = originalFileData.size;
-            
+
             try {
                 let compressedBlob;
-                
+
                 if (targetKB > 0) {
                     compressedBlob = await smartCompress(originalImageElement, targetKB, format, maxWidth, originalSize);
-                    
+
                     const achieved = compressedBlob && compressedBlob.size <= targetKB * 1024;
                     const smaller = compressedBlob && compressedBlob.size < originalSize;
-                    
+
                     const targetStatusDiv = document.getElementById('targetStatus');
                     targetStatusDiv.style.display = 'block';
-                    
+
                     if (achieved && smaller) {
                         targetStatusDiv.innerHTML = `✅ Target achieved! ${(compressedBlob.size / 1024).toFixed(1)} KB (Target: below ${targetKB} KB) ✓ Smaller than original`;
                         targetStatusDiv.className = 'target-status target-achieved';
                     } else if (smaller) {
-                        targetStatusDiv.innerHTML = `⚠️ Best effort: ${(compressedBlob.size / 1024).toFixed(1)} KB (Target: below ${targetKB} KB). Image is smaller than original but couldn't reach target. Try WebP format.`;
+                        const suggestedFormat = format !== 'webp' ? ' Try WebP format for better compression.' : '';
+                        targetStatusDiv.innerHTML = `⚠️ Best effort: ${(compressedBlob.size / 1024).toFixed(1)} KB (Target: below ${targetKB} KB). Image is smaller than original but couldn't reach target.${suggestedFormat}`;
                         targetStatusDiv.className = 'target-status target-not-achieved';
                     } else {
                         targetStatusDiv.innerHTML = `⚠️ Compressed to ${(compressedBlob.size / 1024).toFixed(1)} KB. Try a different format for better compression.`;
@@ -852,7 +920,7 @@
                 } else {
                     let quality = parseInt(qualitySlider.value) / 100;
                     compressedBlob = await compressImage(originalImageElement, quality, format, maxWidth);
-                    
+
                     if (compressedBlob && compressedBlob.size >= originalSize) {
                         for (let q = 0.5; q >= 0.1; q -= 0.1) {
                             const betterBlob = await compressImage(originalImageElement, q, format, maxWidth);
@@ -864,81 +932,233 @@
                     }
                     document.getElementById('targetStatus').style.display = 'none';
                 }
-                
+
                 if (!compressedBlob) {
                     throw new Error('Compression failed');
                 }
-                
+
                 compressedImageBlob = compressedBlob;
                 displayResults(originalImageElement, originalImageSrc, compressedImageBlob);
                 loadingIndicator.style.display = 'none';
-                
+
             } catch (error) {
                 console.error('Error:', error);
-                alert('Compression failed. Please try a different image or settings.');
+                showToast('Compression failed. Please try a different image or settings.');
                 loadingIndicator.style.display = 'none';
             }
         };
-        
+
         // Display results
         let currentCompressedUrl = null;
-        
+
         function displayResults(originalImg, originalSrc, compressedBlob) {
             document.getElementById('originalImage').src = originalSrc;
             document.getElementById('originalSize').textContent = `Size: ${(originalFileData.size / 1024).toFixed(2)} KB`;
             document.getElementById('originalDimensions').textContent = `Dimensions: ${originalImg.width} × ${originalImg.height}`;
-            
+
             if (currentCompressedUrl) URL.revokeObjectURL(currentCompressedUrl);
-            
+
             currentCompressedUrl = URL.createObjectURL(compressedBlob);
             const compressedImg = new Image();
             compressedImg.onload = function() {
                 document.getElementById('compressedImage').src = currentCompressedUrl;
                 document.getElementById('compressedSize').textContent = `Size: ${(compressedBlob.size / 1024).toFixed(2)} KB`;
                 document.getElementById('compressedDimensions').textContent = `Dimensions: ${compressedImg.width} × ${compressedImg.height}`;
-                
+
                 const originalSize = originalFileData.size;
                 const compressedSize = compressedBlob.size;
                 const savings = originalSize > 0 ? ((originalSize - compressedSize) / originalSize * 100) : 0;
                 const savingsKb = (originalSize - compressedSize) / 1024;
-                
+
                 document.getElementById('savingsPercentage').textContent = savings.toFixed(1) + '%';
                 document.getElementById('savingsKb').textContent = savingsKb.toFixed(2) + ' KB';
                 resultsSection.style.display = 'block';
+
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            compressedImg.onerror = function() {
+                showToast('Error displaying compressed image.');
             };
             compressedImg.src = currentCompressedUrl;
         }
-        
-        // Download button
-        document.getElementById('downloadBtn').addEventListener('click', function() {
+
+        // FIXED: Download function that actually works
+        function downloadImage(blob, filename) {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Method 1: Using anchor tag with download attribute
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    // Revoke the URL after a delay
+                    setTimeout(() => {
+                        URL.revokeObjectURL(url);
+                        resolve(true);
+                    }, 150);
+                } catch (error) {
+                    console.error('Download error:', error);
+                    reject(error);
+                }
+            });
+        }
+
+        // FIXED: Download button
+        document.getElementById('downloadBtn').addEventListener('click', async function() {
             if (!compressedImageBlob) {
-                alert('No compressed image available');
+                showToast('No compressed image available. Please compress an image first.');
                 return;
             }
-            
-            const url = URL.createObjectURL(compressedImageBlob);
-            const a = document.createElement('a');
-            
+
+            // Determine file extension and MIME type
             let fileExt = '.jpg';
+            let mimeType = 'image/jpeg';
             const format = formatSelect.value;
-            if (format === 'png') fileExt = '.png';
-            else if (format === 'webp') fileExt = '.webp';
-            else if (compressedImageBlob.type.includes('png')) fileExt = '.png';
-            else if (compressedImageBlob.type.includes('webp')) fileExt = '.webp';
-            
+
+            if (format === 'png' || compressedImageBlob.type === 'image/png') {
+                fileExt = '.png';
+                mimeType = 'image/png';
+            } else if (format === 'webp' || compressedImageBlob.type === 'image/webp') {
+                fileExt = '.webp';
+                mimeType = 'image/webp';
+            }
+
             const baseName = currentFileName ? currentFileName.replace(/\.[^/.]+$/, '') : 'compressed_image';
-            a.download = baseName + '_compressed' + fileExt;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const filename = baseName + '_compressed' + fileExt;
+
+            // Use Android Interface if available
+            if (window.Android && typeof window.Android.saveFileToGallery === 'function') {
+                try {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const base64Data = e.target.result.split(',')[1];
+                        window.Android.saveFileToGallery(base64Data, filename, mimeType);
+                    };
+                    reader.readAsDataURL(compressedImageBlob);
+                    return;
+                } catch (error) {
+                    console.error('Android download error:', error);
+                }
+            }
+
+            // Fallback for browser
+            try {
+                await downloadImage(compressedImageBlob, filename);
+                showToast('✅ Image download started!');
+            } catch (error) {
+                console.error('Download failed:', error);
+                showToast('❌ Download failed.');
+            }
         });
-        
+
+        // FIXED: Save to Gallery button
+        document.getElementById('saveToGalleryBtn').addEventListener('click', function() {
+            if (!compressedImageBlob) {
+                showToast('No compressed image available. Please compress an image first.');
+                return;
+            }
+
+            // Determine file extension and MIME type
+            let fileExt = '.jpg';
+            let mimeType = 'image/jpeg';
+            const format = formatSelect.value;
+
+            if (format === 'png' || compressedImageBlob.type === 'image/png') {
+                fileExt = '.png';
+                mimeType = 'image/png';
+            } else if (format === 'webp' || compressedImageBlob.type === 'image/webp') {
+                fileExt = '.webp';
+                mimeType = 'image/webp';
+            }
+
+            const baseName = currentFileName ? currentFileName.replace(/\.[^/.]+$/, '') : 'compressed_image';
+            const filename = baseName + '_compressed' + fileExt;
+
+            // Check if running in Android WebView
+            if (window.Android && typeof window.Android.saveFileToGallery === 'function') {
+                try {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const base64Data = e.target.result.split(',')[1];
+                        window.Android.saveFileToGallery(base64Data, filename, mimeType);
+                    };
+                    reader.onerror = function() {
+                        showToast('Error processing image. Please use Download button.');
+                    };
+                    reader.readAsDataURL(compressedImageBlob);
+                    return;
+                } catch (error) {
+                    console.error('Android save error:', error);
+                    showToast('Error saving to gallery.');
+                }
+            }
+
+            // Fallback: Use Share API or Download
+            if (navigator.share) {
+                const file = new File([compressedImageBlob], filename, { type: mimeType });
+                navigator.share({
+                    files: [file],
+                    title: 'Compressed Image'
+                }).catch(err => {
+                    if (err.name !== 'AbortError') downloadImage(compressedImageBlob, filename);
+                });
+            } else {
+                downloadImage(compressedImageBlob, filename);
+            }
+        });
+
+        // Take Photo button
+        document.getElementById('takePhotoBtn').addEventListener('click', function() {
+            if (window.Android && typeof window.Android.takePhoto === 'function') {
+                try {
+                    window.Android.takePhoto();
+                } catch (error) {
+                    console.error('Camera error:', error);
+                    showToast('Camera not available. Please use gallery instead.');
+                    document.getElementById('galleryBtn').click();
+                }
+            } else {
+                // Fallback for browser
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.capture = 'environment';
+                input.onchange = function(e) {
+                    if (e.target.files && e.target.files[0]) {
+                        const file = e.target.files[0];
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            onImageSelected(ev.target.result, file.name, file.size);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                };
+                input.click();
+            }
+        });
+
+        // Gallery button
+        document.getElementById('galleryBtn').addEventListener('click', function() {
+            fileInput.click();
+        });
+
         fileInput.addEventListener('change', handleFileSelection);
-        
+
         window.addEventListener('beforeunload', () => {
             if (currentCompressedUrl) URL.revokeObjectURL(currentCompressedUrl);
         });
+
+        // Android callback setup
+        if (window.Android && typeof window.Android.setUploadCallback === 'function') {
+            window.Android.setUploadCallback(function(dataUrl, fileName, fileSize) {
+                onImageSelected(dataUrl, fileName, fileSize);
+            });
+        }
     });
 </script>
 </body>
