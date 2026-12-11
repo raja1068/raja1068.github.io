@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -267,13 +268,17 @@
             margin: 0 auto;
         }
 
+        /* ===== MODIFIED GRID: 3 columns × 5 rows = 15 slots (last row has 2 tools) ===== */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
             align-items: stretch;
+            /* 14 tools + 1 empty cell? Actually we want exactly 14 tools in 5 rows (3+3+3+3+2) */
+            /* The grid auto-places them correctly: 3+3+3+3+2 = 14 */
         }
 
+        /* Make cards slightly more compact to ensure consistent sizing */
         .tool-card {
             background: white;
             border-radius: var(--border-radius);
@@ -391,7 +396,7 @@
             letter-spacing: 0.5px;
         }
 
-        /* Accordion Styles - NEW */
+        /* Accordion Styles */
         .accordion-section {
             padding: 60px 0 40px;
             background: white;
@@ -480,7 +485,7 @@
             line-height: 1.4;
         }
 
-        /* Compact Footer Button - NEW */
+        /* Compact Footer Button */
         .compact-footer {
             text-align: center;
             padding: 2rem 1rem;
@@ -564,18 +569,41 @@
             padding-left: 5px;
         }
         
+        /* Responsive: on smaller screens, keep 3 columns? Typically collapse to 2 or 1 
+           but requirement says 3 per row, we keep 3 columns as long as possible. 
+           For very small screens, allow 2 or 1 to maintain usability */
         @media (max-width: 1024px) {
-            .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .tools-grid {
+                /* Still 3 columns, but smaller gap */
+                gap: 18px;
+            }
         }
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
-            .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+            .tools-grid { 
+                grid-template-columns: repeat(3, minmax(0, 1fr)); 
+                gap: 14px;
+            }
             .ad-card { min-height: 250px; }
+            /* Make tool text slightly smaller on tablets */
+            .tool-info h3 { font-size: 1rem; }
+            .tool-info p { font-size: 0.8rem; }
         }
 
-        @media (max-width: 520px) {
-            .tools-grid { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
+            .tools-grid {
+                /* On very narrow screens, 3 columns might be cramped, but we keep 3 columns 
+                   to honor the request as much as possible. Optionally switch to 1 or 2 */
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            /* Ensure last row with 2 tools still sits correctly */
+        }
+
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -623,6 +651,7 @@
                 <h2>All Tools</h2>
                 <p>A comprehensive collection of free online tools for your image and PDF needs</p>
             </div>
+            <!-- Grid with exactly 14 tool cards (no extra ad cards) -->
             <div class="tools-grid" id="toolsGrid">
                 <!-- Tool 1 -->
                 <div class="tool-card">
@@ -687,7 +716,7 @@
                         <a href="excel-to-pdf.html" class="tool-link">Open Tool <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <!-- Tool 8 - Word to PDF (LINK FIXED) -->
+                <!-- Tool 8 - Word to PDF -->
                 <div class="tool-card">
                     <div class="tool-icon">📄</div>
                     <div class="tool-info">
@@ -705,7 +734,7 @@
                         <a href="pdf-to-jpg.html" class="tool-link">Open Tool <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <!-- Tool 10 - PDF to Word (LINK FIXED) -->
+                <!-- Tool 10 - PDF to Word -->
                 <div class="tool-card">
                     <div class="tool-icon">📝</div>
                     <div class="tool-info">
@@ -741,7 +770,7 @@
                         <a href="pdf-compressor.html" class="tool-link">Open Tool <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <!-- Tool 14 -->
+                <!-- Tool 14 - LAST ROW will contain exactly 2 tools (13 and 14) -->
                 <div class="tool-card">
                     <div class="tool-icon">🔒</div>
                     <div class="tool-info">
@@ -750,6 +779,7 @@
                         <a href="pdf-protector.html" class="tool-link">Open Tool <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
+                <!-- No more tool cards, so 14 tools = 5 rows: 3+3+3+3+2 -->
             </div>
         </div>
     </section>
@@ -827,7 +857,6 @@
         <div style="text-align: center; padding-top: 20px; border-top: 1px solid #555;">
             <p>&copy; 2025 ToolKit. All rights reserved. | Powered by Masoom India Tech</p>
         </div>
-    </div>
 </footer>
 
 <script>
@@ -842,13 +871,12 @@
         });
     });
 
-    // Search functionality with dynamic hiding (includes ad cards staying visible but tools get filtered)
+    // Search functionality with dynamic hiding (only tool cards are present)
     function searchTools() {
         const searchInput = document.getElementById('searchInput').value.toLowerCase();
         const allItems = document.querySelectorAll('.tools-grid > div');
         
         allItems.forEach(item => {
-            // Check if it's a tool card (has .tool-card) otherwise keep ad cards always visible
             if (item.classList && item.classList.contains('tool-card')) {
                 const title = item.querySelector('h3')?.textContent.toLowerCase() || '';
                 const description = item.querySelector('p')?.textContent.toLowerCase() || '';
@@ -857,21 +885,14 @@
                 } else {
                     item.style.display = 'none';
                 }
-            } else if (item.classList && item.classList.contains('ad-card')) {
-                // Always display ad slots, but ensure they don't break layout
-                item.style.display = 'flex';
-            } else {
-                // fallback for any other direct children
-                if (item.style) item.style.display = '';
             }
         });
     }
     
-    // Trigger initial AdSense ads refresh on dynamic content (optional, ensures ads load)
+    // Trigger initial AdSense ads refresh on dynamic content (optional)
     window.addEventListener('load', function() {
         if (typeof (adsbygoogle) !== 'undefined') {
             try {
-                // In case any ads were not pushed properly due to dynamic injection, reinitialize
                 (adsbygoogle = window.adsbygoogle || []).push({});
             } catch(e) {}
         }
